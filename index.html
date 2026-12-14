@@ -399,12 +399,12 @@
         }
 
         function ejecutarCalculosRuc() {
-            // FECHA FIJA: Mayo 2026[cite: 1]
-            let mesActualIdx = 4; // 4 representa Mayo en JavaScript (0-indexado)[cite: 1]
+            // FECHA FIJA: Noviembre 2026
+            let mesActualIdx = 10; // 10 representa Noviembre en JavaScript (0-indexado)
             let anioActual = 2026;
 
-            // El mes de vencimiento será Junio 2026 (mes siguiente)[cite: 1]
-            let mesSiguienteIdx = 5; // Junio[cite: 1]
+            // El mes de vencimiento será Diciembre 2026 (mes siguiente)
+            let mesSiguienteIdx = 11; // Diciembre
             let anioVencimiento = 2026;
 
             let stringMesActual = nombresMeses[mesActualIdx];
@@ -418,12 +418,12 @@
             }
 
             let fechasBloques = {
-                "bloque-0": 15,
-                "bloque-1": 16,
-                "bloque-23": 17,
-                "bloque-45": 18,
-                "bloque-67": 19,
-                "bloque-89": 22
+                "bloque-0": 17,
+                "bloque-1": 18,
+                "bloque-23": 21,
+                "bloque-45": 22,
+                "bloque-67": 23,
+                "bloque-89": 24
             };
 
             let tablaCuerpo = document.getElementById('cuerpoTablaCronograma');
@@ -447,7 +447,7 @@
             }
 
             let ultimoDigito = parseInt(rucInput.charAt(10));
-            let diaFinalPago = 15;
+            let diaFinalPago = 17;
             let idFilaAResaltar = "";
 
             if (ultimoDigito === 0) { diaFinalPago = fechasBloques["bloque-0"]; idFilaAResaltar = "row-sunat-0"; }
@@ -481,7 +481,7 @@
                 return;
             }
 
-            let hoy = new Date();
+            let hoy = new Date(2026, 10, 15);
             let fechaTexto = `${hoy.getDate()}/${hoy.getMonth() + 1}/${hoy.getFullYear()}`;
             let jsDay = hoy.getDay();
             let indiceDiaSemana = jsDay === 0 ? 6 : jsDay - 1;
@@ -666,7 +666,7 @@
         }
 
         function agregarRegistroManual() {
-            let fechaInput = prompt("Fecha del registro (DD/MM/AAAA):");
+            let fechaInput = prompt("Fecha del registro (DD/MM/AAAA):", "15/11/2026");
             if(!fechaInput) return;
             
             let partes = fechaInput.split('/');
