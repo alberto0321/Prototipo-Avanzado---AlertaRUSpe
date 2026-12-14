@@ -173,9 +173,15 @@
 
         .section-block { background-color: #eae6df; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
         .section-block h4 { text-transform: uppercase; font-size: 14px; margin-bottom: 20px; text-align: center; color: #334155; letter-spacing: 0.5px;}
-        .data-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-weight: bold; }
+        .data-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-weight: bold; flex-wrap: wrap; gap: 10px; }
         .data-label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.3px; }
-        .data-input { width: 160px; padding: 10px; text-align: right; border: 1px solid #94a3b8; background: white; border-radius: 6px; font-size: 16px; font-weight: bold; color: #0f172a; }
+        .data-input { width: 160px; padding: 10px; text-align: right; border: 1px dashed #64748b; background: white; border-radius: 6px; font-size: 16px; font-weight: bold; color: #0f172a; }
+        .saldo-valor { font-size: 16px; font-weight: bold; color: #0f172a; min-width: 160px; text-align: right; display: inline-block; }
+
+        .font-scaler { display: inline-flex; align-items: center; gap: 6px; }
+        .btn-font { padding: 6px 11px; font-size: 13px; font-weight: bold; border: 1px solid #94a3b8; background: #f8fafc; color: #0f172a; border-radius: 6px; cursor: pointer; }
+        .btn-font:hover { background: #e2e8f0; }
+        .font-scale-label { min-width: 46px; text-align: center; font-size: 13px; font-weight: bold; color: #334155; }
 
         .btn-save { background-color: var(--green-bar); color: white; width: 100%; padding: 14px; border: none; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 4px; font-size: 16px; letter-spacing: 0.5px; }
         .btn-secondary { background-color: #475569; color: white; padding: 10px 15px; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; margin-bottom: 15px; }
@@ -194,6 +200,31 @@
 
         .tabla-cronograma th, .tabla-cronograma td { font-size: 12px; padding: 10px; text-align: center; }
         .fila-resaltada { background-color: #fef08a !important; color: #854d0e !important; font-weight: bold; }
+
+        /* OPTIMIZACIÓN PARA CELULAR */
+        @media (max-width: 600px) {
+            .wrapper { box-shadow: none; }
+            .header { font-size: 16px; padding: 14px 10px; }
+            .content-area { padding: 12px; padding-bottom: 84px; }
+            #scrPrivacy { padding: 24px 16px !important; }
+            .grid-pc { gap: 14px; }
+            .sales-box { padding: 16px 12px; }
+            .sales-box p { font-size: 26px; }
+            .monitor-card, .vencimiento-card, .chart-section, .section-block { padding: 14px; }
+            .data-row { flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px; }
+            .data-row.row-inline-mobile { flex-direction: row; align-items: center; }
+            .data-input { width: 135px; padding: 8px; font-size: 15px; }
+            .saldo-valor { min-width: auto; text-align: right; font-size: 15px; }
+            .btn-save { padding: 13px; font-size: 14px; }
+            .chart-header-area { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .chart-legend { flex-wrap: wrap; gap: 10px; font-size: 11px; }
+            .chart-days-labels { font-size: 9.5px; }
+            .nav-bar { height: 60px; }
+            .nav-icon { font-size: 19px; }
+            .nav-item { font-size: 10px; }
+            th, td { padding: 8px 6px; font-size: 12px; }
+            .btn-action { padding: 4px 6px; font-size: 11px; margin-left: 2px; margin-top: 2px; }
+        }
     </style>
 </head>
 <body>
@@ -266,32 +297,62 @@
             </div>
         </div>
 
-        <!-- PANTALLA 2: REPORTES -->
+        <!-- PANTALLA 2: REGISTRO -->
         <div id="scrCierre" class="content-area">
-            <div class="header">Registrar Cierre Diario</div><br>
+            <div class="header">Cierre Diario</div>
+            <div style="background-color:#eae6df; text-align:center; padding:8px; font-size:13px; font-weight:bold; color:#334155; border-bottom:1px solid var(--gray-light); margin-bottom:16px;">
+                15 de noviembre del 2026
+            </div>
             <div class="grid-pc">
                 
-                <div class="section-block full-width-pc" style="background-color: #f8fafc; border: 1px solid var(--gray-light);">
-                    <h4>Ingresos diarios</h4>
+                <div class="section-block full-width-pc" style="background-color: #eae6df; border: 1px solid var(--gray-light); margin-bottom: 0;">
+                    <h4 style="color: var(--color-efectivo); margin-bottom: 14px;">EFECTIVO</h4>
                     
-                    <div class="data-row">
-                        <span class="data-label" style="color: var(--color-efectivo);">Ingresos de Efectivo:</span>
-                        <div>S/ <input type="number" id="txtMontoEfectivoDirecto" class="data-input" placeholder="0.00" oninput="calcularTotalDirecto()"></div>
+                    <div class="data-row row-inline-mobile">
+                        <span class="data-label" style="color: #1e293b;">SALDO INICIAL</span>
+                        <div>S/ <input type="number" step="0.01" id="txtSaldoInicialEfectivo" class="data-input" placeholder="0.00" oninput="calcularTotalDirecto()"></div>
                     </div>
                     
-                    <div class="data-row" style="margin-top: 15px;">
-                        <span class="data-label" style="color: var(--color-digital);">Ingresos Digitales (Yape/Plin):</span>
-                        <div>S/ <input type="number" id="txtMontoDigitalDirecto" class="data-input" placeholder="0.00" oninput="calcularTotalDirecto()"></div>
+                    <div class="data-row row-inline-mobile">
+                        <span class="data-label" style="color: #1e293b;">SALDO CIERRE</span>
+                        <div>S/ <input type="number" step="0.01" id="txtSaldoCierreEfectivo" class="data-input" placeholder="0.00" oninput="calcularTotalDirecto()"></div>
+                    </div>
+
+                    <div class="data-row row-inline-mobile" style="margin-bottom: 0; padding-top: 4px;">
+                        <span class="data-label" style="color: #1e293b;">INGRESO DIARIO</span>
+                        <span class="saldo-valor" id="lblIngresoEfectivo">S/ 0.00</span>
                     </div>
                 </div>
 
-                <div class="full-width-pc" style="background-color:#cbd5e1; padding:18px; text-align:center; border-radius: 8px;">
-                    <p style="font-weight:bold; text-transform:uppercase; color: #1e293b; letter-spacing: 0.5px; font-size:13px;">Ingresos totales del día</p>
-                    <p style="font-size:28px; font-weight:bold; margin:5px 0; color: var(--green-bar);" id="lblTotalDiaDirecto">S/ 0.00</p>
+                <div class="section-block full-width-pc" style="background-color: #eae6df; border: 1px solid var(--gray-light); margin-bottom: 0;">
+                    <h4 style="color: var(--color-digital); margin-bottom: 14px;">BILLETERAS DIGITALES</h4>
+                    
+                    <div class="data-row row-inline-mobile">
+                        <span class="data-label" style="color: #1e293b;">SALDO INICIAL</span>
+                        <div>S/ <input type="number" step="0.01" id="txtSaldoInicialDigital" class="data-input" placeholder="0.00" oninput="calcularTotalDirecto()"></div>
+                    </div>
+                    
+                    <div class="data-row row-inline-mobile">
+                        <span class="data-label" style="color: #1e293b;">SALDO CIERRE</span>
+                        <div>S/ <input type="number" step="0.01" id="txtSaldoCierreDigital" class="data-input" placeholder="0.00" oninput="calcularTotalDirecto()"></div>
+                    </div>
+
+                    <div class="data-row row-inline-mobile" style="margin-bottom: 0; padding-top: 4px;">
+                        <span class="data-label" style="color: #1e293b;">INGRESO DIARIO</span>
+                        <span class="saldo-valor" id="lblIngresoDigital">S/ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="full-width-pc" style="background-color:#cbd5e1; text-align:center; border-radius: 8px; overflow: hidden;">
+                    <div style="background-color:#94a3b8; color:#0f172a; font-weight:bold; font-size:13px; padding:8px; text-transform:uppercase; letter-spacing:0.5px;">CIERRE DIARIO</div>
+                    <div style="background-color:#dce8e5; padding:16px;">
+                        <p style="font-weight:bold; text-transform:uppercase; color: #1e293b; letter-spacing: 0.5px; font-size:12px;">TOTAL DE INGRESOS DIARIOS</p>
+                        <p style="font-size:28px; font-weight:bold; margin:6px 0 0 0; color: #0f172a;" id="lblTotalDiaDirecto">S/ 0.00</p>
+                    </div>
                 </div>
 
                 <div class="full-width-pc">
-                    <button class="btn-save" onclick="guardarCierreDirecto()">Guardar registro</button>
+                    <button class="btn-save" onclick="guardarCierreDirecto()">GUARDAR REGISTRO</button>
                 </div>
             </div>
         </div>
@@ -322,9 +383,19 @@
             <div class="section-block" style="background: white; border: 1px solid var(--gray-light);">
                 <h3 style="margin-bottom: 15px;">Identificación del Contribuyente</h3>
                 
-                <div class="data-row">
+                <div class="data-row row-inline-mobile">
                     <span>Número de RUC:</span>
                     <input type="text" id="txtRucConfig" class="data-input" style="text-align:left; width:160px;" maxlength="11" placeholder="Ingresa tu RUC" value="" oninput="ejecutarCalculosRuc()">
+                </div>
+
+                <div class="data-row row-inline-mobile">
+                    <span>Tamaño de letra:</span>
+                    <div class="font-scaler">
+                        <button type="button" class="btn-font" onclick="ajustarTamanoLetra(-10)">A-</button>
+                        <span id="lblEscalaLetra" class="font-scale-label">100%</span>
+                        <button type="button" class="btn-font" onclick="ajustarTamanoLetra(10)">A+</button>
+                        <button type="button" class="btn-font" onclick="resetearTamanoLetra()">A</button>
+                    </div>
                 </div>
                 
                 <h4 style="margin-top:25px; margin-bottom:10px; font-size:13px; text-align:left;" id="txtTituloTablaCronograma">Cronograma de Vencimientos Proyectado</h4>
@@ -349,7 +420,7 @@
         <div class="nav-container">
             <div id="navInicio" class="nav-item" onclick="cambiarPantalla('inicio')"><span class="nav-icon">🏠</span><span>Inicio</span></div>
             <div id="navHistorial" class="nav-item" onclick="cambiarPantalla('historial')"><span class="nav-icon">🕒</span><span>Historial</span></div>
-            <div id="navCierre" class="nav-item" onclick="cambiarPantalla('cierre')"><span class="nav-icon">📊</span><span>Reportes</span></div>
+            <div id="navCierre" class="nav-item" onclick="cambiarPantalla('cierre')"><span class="nav-icon">📝</span><span>Registro</span></div>
             <div id="navConfig" class="nav-item" onclick="cambiarPantalla('config')"><span class="nav-icon">⚙️</span><span>Config</span></div>
         </div>
     </div>
@@ -358,8 +429,25 @@
         let registrosGuardados = [];
         let yaAlertoCambioCategoria = false;
         let semanaData = { efectivo: [0,0,0,0,0,0,0], digital: [0,0,0,0,0,0,0] };
+        let escalaLetra = 100;
 
         const nombresMeses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        function aplicarEscalaLetra() {
+            document.documentElement.style.fontSize = `${escalaLetra}%`;
+            let lbl = document.getElementById('lblEscalaLetra');
+            if (lbl) lbl.innerText = `${escalaLetra}%`;
+        }
+
+        function ajustarTamanoLetra(delta) {
+            escalaLetra = Math.min(130, Math.max(85, escalaLetra + delta));
+            aplicarEscalaLetra();
+        }
+
+        function resetearTamanoLetra() {
+            escalaLetra = 100;
+            aplicarEscalaLetra();
+        }
 
         function entrarApp() {
             document.getElementById('scrPrivacy').style.display = 'none';
@@ -387,6 +475,7 @@
             } else if (pantalla === 'cierre') {
                 document.getElementById('scrCierre').style.display = 'block';
                 document.getElementById('navCierre').classList.add('active');
+                calcularTotalDirecto();
             } else if (pantalla === 'historial') {
                 document.getElementById('scrHistorial').style.display = 'block';
                 document.getElementById('navHistorial').classList.add('active');
@@ -467,9 +556,17 @@
         }
 
         function calcularTotalDirecto() {
-            let efe = parseFloat(document.getElementById('txtMontoEfectivoDirecto').value) || 0;
-            let dig = parseFloat(document.getElementById('txtMontoDigitalDirecto').value) || 0;
+            let iniEfe = parseFloat(document.getElementById('txtSaldoInicialEfectivo').value) || 0;
+            let cieEfe = parseFloat(document.getElementById('txtSaldoCierreEfectivo').value) || 0;
+            let efe = Math.max(0, cieEfe - iniEfe);
+
+            let iniDig = parseFloat(document.getElementById('txtSaldoInicialDigital').value) || 0;
+            let cieDig = parseFloat(document.getElementById('txtSaldoCierreDigital').value) || 0;
+            let dig = Math.max(0, cieDig - iniDig);
+
             let total = efe + dig;
+            document.getElementById('lblIngresoEfectivo').innerText = `S/ ${efe.toFixed(2)}`;
+            document.getElementById('lblIngresoDigital').innerText = `S/ ${dig.toFixed(2)}`;
             document.getElementById('lblTotalDiaDirecto').innerText = `S/ ${total.toFixed(2)}`;
             return { efe, dig, total };
         }
@@ -477,7 +574,7 @@
         function guardarCierreDirecto() {
             let datos = calcularTotalDirecto();
             if (datos.total <= 0) {
-                alert("Por favor introduce al menos un monto de ingreso para guardar.");
+                alert("Por favor introduce saldos válidos para que el ingreso diario sea mayor a S/ 0.00.");
                 return;
             }
 
@@ -495,8 +592,10 @@
                 diaIndex: indiceDiaSemana
             });
 
-            document.getElementById('txtMontoEfectivoDirecto').value = "";
-            document.getElementById('txtMontoDigitalDirecto').value = "";
+            document.getElementById('txtSaldoInicialEfectivo').value = "";
+            document.getElementById('txtSaldoCierreEfectivo').value = "";
+            document.getElementById('txtSaldoInicialDigital').value = "";
+            document.getElementById('txtSaldoCierreDigital').value = "";
             calcularTotalDirecto();
 
             recalcularDatosSemanales();
@@ -584,7 +683,7 @@
             if (acumulado > 5000) {
                 limiteActual = 8000; cuotaActual = 50; categoriaTexto = "Categoría 2";
                 if (!yaAlertoCambioCategoria) {
-                    alert("🚨 Alerta de Escalamiento:\n\nHas superado el tope de la Categoría 1.\nEl sistema se recalibró automáticamente a la Categoría 2.");
+                    alert("🚨 Alerta de Escalamiento:\n\nHas superado el límite de la Categoría 1.\nEl sistema se recalibró automáticamente a la Categoría 2.");
                     yaAlertoCambioCategoria = true;
                 }
             } else { yaAlertoCambioCategoria = false; }
@@ -592,7 +691,7 @@
             txtDetalleRegimen.innerHTML = `Régimen: NRUS - ${categoriaTexto}<br>Límite Mensual: S/ ${limiteActual.toLocaleString('en-US', {minimumFractionDigits: 2})}<br>Cuota SUNAT: S/ ${cuotaActual.toFixed(2)}`;
             let porcentaje = (acumulado / limiteActual) * 100;
             progressBar.style.width = `${Math.min(100, porcentaje)}%`;
-            txtPorcentaje.innerText = `${Math.round(porcentaje)}% DEL TOPE MENSUAL`;
+            txtPorcentaje.innerText = `${Math.round(porcentaje)}% DEL LÍMITE MENSUAL`;
 
             let restante = limiteActual - acumulado;
 
@@ -610,7 +709,7 @@
                 cardAlertaBox.style.color = '#14532d';
                 
                 txtEstadoTitulo.innerText = "Zona Segura";
-                txtAlertaCuerpo.innerText = `Parámetros comerciales óptimos. Margen disponible en la categoría actual: S/ ${restante.toFixed(2)}.`;
+                txtAlertaCuerpo.innerText = `Sus ingresos del mes van con tranquilidad dentro de la ${categoriaTexto}. Aún puede registrar S/ ${restante.toFixed(2)} en ingresos antes de llegar al límite mensual.`;
             } else if (porcentaje > 50 && porcentaje <= 85) {
                 // ZONA PREVENTIVA
                 cardMonitor.style.backgroundColor = '#ffedd5'; 
@@ -624,7 +723,7 @@
                 cardAlertaBox.style.color = '#7c2d12';
                 
                 txtEstadoTitulo.innerText = "Zona Preventiva";
-                txtAlertaCuerpo.innerText = `Atención preventiva: se aproxima al límite de transacciones. Margen: S/ ${restante.toFixed(2)}.`;
+                txtAlertaCuerpo.innerText = `Sus ingresos del mes están avanzando hacia el límite mensual de la ${categoriaTexto}. Le quedan S/ ${restante.toFixed(2)} en ingresos disponibles dentro de esta categoría.`;
             } else {
                 // ZONA CRÍTICA
                 cardMonitor.style.backgroundColor = '#fee2e2'; 
@@ -638,7 +737,7 @@
                 cardAlertaBox.style.color = '#7f1d1d';
                 
                 txtEstadoTitulo.innerText = "Zona Crítica";
-                txtAlertaCuerpo.innerText = `Riesgo tributario: está a solo S/ ${restante.toFixed(2)} de migrar de categoría o exceder regímenes.`;
+                txtAlertaCuerpo.innerText = `Está a solo S/ ${restante.toFixed(2)} en ingresos de alcanzar el límite mensual de la ${categoriaTexto}. Si lo supera, deberá pasar a una categoría o régimen superior.`;
             }
         }
 
@@ -688,8 +787,13 @@
             let jsDay = objetoFecha.getDay();
             let idx = jsDay === 0 ? 6 : jsDay - 1; 
 
-            let efe = parseFloat(prompt("Ingresos de Efectivo (S/):", "0.00")) || 0;
-            let dig = parseFloat(prompt("Ingresos Digitales (Yape/Plin) (S/):", "0.00")) || 0;
+            let iniEfe = parseFloat(prompt("Efectivo - Saldo Inicial (S/):", "0.00")) || 0;
+            let cieEfe = parseFloat(prompt("Efectivo - Saldo Cierre (S/):", iniEfe.toFixed(2))) || 0;
+            let efe = Math.max(0, cieEfe - iniEfe);
+
+            let iniDig = parseFloat(prompt("Billeteras Digitales - Saldo Inicial (S/):", "0.00")) || 0;
+            let cieDig = parseFloat(prompt("Billeteras Digitales - Saldo Cierre (S/):", iniDig.toFixed(2))) || 0;
+            let dig = Math.max(0, cieDig - iniDig);
 
             registrosGuardados.push({ id: Date.now(), fecha: fechaInput, efectivo: efe, digital: dig, total: efe + dig, diaIndex: idx });
             recalcularDatosSemanales(); renderHistorial(); actualizarSemaforo();
@@ -698,8 +802,14 @@
         function editarRegistro(id) {
             let item = registrosGuardados.find(r => r.id === id);
             if(item) {
-                let nuevoEfe = parseFloat(prompt("Modificar Ingresos de Efectivo (S/):", item.efectivo)) || 0;
-                let nuevoDig = parseFloat(prompt("Modificar Ingresos Digitales (Yape/Plin) (S/):", item.digital)) || 0;
+                let iniEfe = parseFloat(prompt("Efectivo - Saldo Inicial (S/):", "0.00")) || 0;
+                let cieEfe = parseFloat(prompt("Efectivo - Saldo Cierre (S/):", (iniEfe + item.efectivo).toFixed(2))) || 0;
+                let nuevoEfe = Math.max(0, cieEfe - iniEfe);
+
+                let iniDig = parseFloat(prompt("Billeteras Digitales - Saldo Inicial (S/):", "0.00")) || 0;
+                let cieDig = parseFloat(prompt("Billeteras Digitales - Saldo Cierre (S/):", (iniDig + item.digital).toFixed(2))) || 0;
+                let nuevoDig = Math.max(0, cieDig - iniDig);
+
                 item.efectivo = nuevoEfe; item.digital = nuevoDig; item.total = nuevoEfe + nuevoDig;
                 recalcularDatosSemanales(); renderHistorial(); actualizarSemaforo();
             }
